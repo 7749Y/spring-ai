@@ -5,6 +5,8 @@ import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
+import java.util.Map;
+
 @Service
 public class OfficeAgentService {
 
@@ -24,6 +26,7 @@ public class OfficeAgentService {
                 .advisors(advisor -> advisor
                         .param(ChatMemory.CONVERSATION_ID, userId)
                 )
+                .toolContext(Map.of("userId", userId))
                 .stream()
                 .content()
                 .concatWith(Flux.just("[DONE]"));
