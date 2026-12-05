@@ -4,6 +4,7 @@ import com.hqyj.dashboard.tool.DashboardTools;
 import com.hqyj.todo.tool.TodoTools;
 import com.hqyj.tool.DatabaseTools;
 import com.hqyj.tool.EmailTools;
+import com.hqyj.tool.TimeTools;
 import com.hqyj.tool.WordTools;
 import com.hqyj.websearch.WebSearchTools;
 import org.springframework.ai.chat.client.ChatClient;
@@ -24,7 +25,8 @@ public class AiConfig {
             WordTools wordTools,
             TodoTools todoTools,
             WebSearchTools webSearchTools,
-            DashboardTools dashboardTools) {
+            DashboardTools dashboardTools,
+            TimeTools timeTools) {
 
         return builder
                 .defaultSystem("""
@@ -74,6 +76,11 @@ public class AiConfig {
                            看板是固定页面，不能创建新看板；把工具返回的数据和看板地址告诉用户。
                         7. 普通聊天：不需要工具时直接回答。
 
+                        # 时间规则
+                        1. 涉及今天、明天、后天、下周、下个月等相对日期时，必须先调用 getCurrentTime
+                           获取当前日期，再计算目标日期；不要凭记忆猜测当前日期。
+                        2. 创建待办时，把计算出的截止时间统一写成 yyyy-MM-dd HH:mm。
+
                         # 执行规则
                         1. 缺少收件人、主题或正文时，先向用户追问，不允许编造。
                         2. 数据库查询只允许生成 SELECT 语句，不允许 INSERT/UPDATE/DELETE/DROP/ALTER 等操作，也不允许包含分号。
@@ -95,7 +102,8 @@ public class AiConfig {
                         wordTools,
                         todoTools,
                         webSearchTools,
-                        dashboardTools
+                        dashboardTools,
+                        timeTools
                 )
                 .defaultAdvisors(
                         MessageChatMemoryAdvisor.builder(chatMemory).build()
