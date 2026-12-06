@@ -22,7 +22,7 @@ public class EmailAuthService {
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final Duration CODE_TTL = Duration.ofMinutes(5);
     private static final Duration COOLDOWN_TTL = Duration.ofSeconds(60);
-    private static final Duration TOKEN_TTL = Duration.ofMinutes(30);
+    private static final Duration TOKEN_TTL = Duration.ofDays(7);
 
     private final JdbcTemplate jdbcTemplate;
     private final StringRedisTemplate redis;
